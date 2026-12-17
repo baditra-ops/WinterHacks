@@ -1,5 +1,6 @@
 """Shaadi Seating Solver: assigns families to wedding tables using greedy constraint satisfaction."""
 
+import copy
 import csv
 import json
 from collections import defaultdict
@@ -187,6 +188,191 @@ def solve(guests, tables):
         }
 
     return {"assignments": assignments, "unseated": unseated}
+
+
+def _normalize_family(g):
+    """Normalize a single guest family dict."""
+    return {
+        "family_id": g["family_id"],
+        "family_name": g.get("family_name", g["family_id"]),
+        "size": int(g["size"]),
+        "elderly": _is_elderly(g.get("elderly", False)),
+        "wheelchair_count": int(g.get("wheelchair_count", 0)),
+        "keep_apart_from": (g.get("keep_apart_from") or "").strip(),
+    }
+
+
+def _can_fit(fam, tid, state, conflicts):
+    """Return True if fam satisfies all hard rules at table tid."""
+    s = state[tid]
+    return (
+        s["cap"] >= fam["size"]
+        and s["wc"] >= fam["wheelchair_count"]
+        and s["seated"].isdisjoint(conflicts[fam["family_id"]])
+    )
+
+
+def _rank_table(fam, table, state):
+    """Ranking key matching solve() preferences: warmth, wheelchair preservation, best-fit."""
+    tid = table["id"]
+    return (
+        0 if (fam["elderly"] and table["warm"]) or (not fam["elderly"] and not table["warm"]) else 1,
+        state[tid]["wc"] if fam["wheelchair_count"] == 0 else 0,
+        state[tid]["cap"] - fam["size"],
+        tid,
+    )
+
+
+def _place(fam, tid, state):
+    """Place fam at table tid in state."""
+    state[tid]["cap"] -= fam["size"]
+    state[tid]["wc"] -= fam["wheelchair_count"]
+    state[tid]["seated"].add(fam["family_id"])
+
+
+def _remove(fam, tid, state):
+    """Remove fam from table tid in state."""
+    state[tid]["cap"] += fam["size"]
+    state[tid]["wc"] += fam["wheelchair_count"]
+    state[tid]["seated"].remove(fam["family_id"])
+
+
+def _apply_moves(plan, late_fam, late_tid, moves, table_map):
+    """Build a new plan dict after applying moves and seating late_fam."""
+    new_assignments = copy.deepcopy(plan["assignments"])
+    new_unseated = copy.deepcopy(plan.get("unseated", []))
+    moved_records = []
+
+    for fam, t_from, t_to in moves:
+        new_assignments[fam["family_id"]]["table_id"] = t_to
+        new_assignments[fam["family_id"]]["reason"] = _seat_reason(fam, table_map[t_to])
+        moved_records.append({
+            "family_id": fam["family_id"],
+            "family_name": fam["family_name"],
+            "from_table": t_from,
+            "to_table": t_to,
+            "reason": f"Moved from {t_from} to {t_to} to make room for {late_fam['family_id']}",
+        })
+
+    new_assignments[late_fam["family_id"]] = {
+        "family_name": late_fam["family_name"],
+        "table_id": late_tid,
+        "reason": _seat_reason(late_fam, table_map[late_tid]),
+    }
+
+    return {
+        "assignments": new_assignments,
+        "unseated": new_unseated,
+        "moved": moved_records,
+        "added": True,
+        "reason": f"Seated {late_fam['family_id']} at {late_tid} with {len(moved_records)} move(s)",
+    }
+
+
+def add_late_family(plan, family, guests, tables):
+    """Insert a late RSVP family into an existing plan with at most 2 moves.
+
+    Tries 0 moves first, then 1 move, then 2 moves. If no valid placement is found
+    within 2 moves, returns the old plan unchanged with an explanation.
+    """
+    late_fam = _normalize_family(family)
+    all_guests = [_normalize_family(g) for g in guests]
+    fam_map = {f["family_id"]: f for f in all_guests}
+    fam_map[late_fam["family_id"]] = late_fam
+
+    conflicts = _build_conflicts(list(fam_map.values()))
+    table_map = {t["id"]: t for t in tables}
+
+    # Rebuild current table state from existing plan
+    state = {
+        t["id"]: {"cap": int(t["capacity"]), "wc": int(t["wheelchair_spaces"]), "seated": set()}
+        for t in tables
+    }
+    seated_fams = []
+    for fid, info in plan["assignments"].items():
+        tid = info.get("table_id")
+        if tid is not None and fid in fam_map:
+            _place(fam_map[fid], tid, state)
+            seated_fams.append((fam_map[fid], tid))
+
+    # 0 moves: try seating directly into any free space
+    direct = [t for t in tables if _can_fit(late_fam, t["id"], state, conflicts)]
+    if direct:
+        best = min(direct, key=lambda t: _rank_table(late_fam, t, state))
+        return _apply_moves(plan, late_fam, best["id"], [], table_map)
+
+    # 1 move: move one seated family f1 from t_from -> t_to, then seat late_fam
+    for f1, t_from in seated_fams:
+        _remove(f1, t_from, state)
+        dests = [t for t in tables if t["id"] != t_from and _can_fit(f1, t["id"], state, conflicts)]
+        for t_to in sorted(dests, key=lambda t: _rank_table(f1, t, state)):
+            _place(f1, t_to["id"], state)
+            cands = [t for t in tables if _can_fit(late_fam, t["id"], state, conflicts)]
+            if cands:
+                best = min(cands, key=lambda t: _rank_table(late_fam, t, state))
+                return _apply_moves(plan, late_fam, best["id"], [(f1, t_from, t_to["id"])], table_map)
+            _remove(f1, t_to["id"], state)
+        _place(f1, t_from, state)
+
+    # 2 moves: either two families leave target table, or f1 leaves target -> t_b after f2 leaves t_b
+    for target in tables:
+        tid = target["id"]
+        if target["capacity"] < late_fam["size"] or target["wheelchair_spaces"] < late_fam["wheelchair_count"]:
+            continue
+        at_target = [fam_map[fid] for fid in sorted(state[tid]["seated"])]
+
+        # Case A: move two families (f1, f2) out of target table
+        for i in range(len(at_target)):
+            f1 = at_target[i]
+            _remove(f1, tid, state)
+            for j in range(i + 1, len(at_target)):
+                f2 = at_target[j]
+                _remove(f2, tid, state)
+                if _can_fit(late_fam, tid, state, conflicts):
+                    _place(late_fam, tid, state)
+                    for t1 in [t for t in tables if t["id"] != tid and _can_fit(f1, t["id"], state, conflicts)]:
+                        _place(f1, t1["id"], state)
+                        for t2 in [t for t in tables if t["id"] != tid and _can_fit(f2, t["id"], state, conflicts)]:
+                            return _apply_moves(
+                                plan, late_fam, tid, [(f1, tid, t1["id"]), (f2, tid, t2["id"])], table_map
+                            )
+                        _remove(f1, t1["id"], state)
+                    _remove(late_fam, tid, state)
+                _place(f2, tid, state)
+            _place(f1, tid, state)
+
+        # Case B: move f1 from target -> t_b by moving f2 from t_b -> t_d
+        for f1 in at_target:
+            _remove(f1, tid, state)
+            if _can_fit(late_fam, tid, state, conflicts):
+                _place(late_fam, tid, state)
+                for tb in tables:
+                    tb_id = tb["id"]
+                    if tb_id == tid or tb["capacity"] < f1["size"] or tb["wheelchair_spaces"] < f1["wheelchair_count"]:
+                        continue
+                    at_tb = [fam_map[fid] for fid in sorted(state[tb_id]["seated"])]
+                    for f2 in at_tb:
+                        _remove(f2, tb_id, state)
+                        if _can_fit(f1, tb_id, state, conflicts):
+                            _place(f1, tb_id, state)
+                            for td in [t for t in tables if t["id"] != tb_id and _can_fit(f2, t["id"], state, conflicts)]:
+                                return _apply_moves(
+                                    plan, late_fam, tid, [(f1, tid, tb_id), (f2, tb_id, td["id"])], table_map
+                                )
+                            _remove(f1, tb_id, state)
+                        _place(f2, tb_id, state)
+                _remove(late_fam, tid, state)
+            _place(f1, tid, state)
+
+    # No plan found within 2 moves: keep old plan unchanged and explain why
+    why = _unseated_reason(late_fam, tables, state, conflicts)
+    return {
+        "assignments": copy.deepcopy(plan["assignments"]),
+        "unseated": copy.deepcopy(plan.get("unseated", [])),
+        "moved": [],
+        "added": False,
+        "reason": f"Could not seat {late_fam['family_id']} within 2 moves: {why}",
+    }
 
 
 if __name__ == "__main__":
