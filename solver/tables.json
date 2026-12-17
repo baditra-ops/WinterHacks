@@ -1,0 +1,290 @@
+[
+  {
+    "id": "T01",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T02",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T03",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T04",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T05",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T06",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T07",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T08",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T09",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T10",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T11",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T12",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T13",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T14",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T15",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T16",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T17",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T18",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T19",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T20",
+    "capacity": 10,
+    "warm": true,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T21",
+    "capacity": 10,
+    "warm": false,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T22",
+    "capacity": 10,
+    "warm": false,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T23",
+    "capacity": 10,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T24",
+    "capacity": 10,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T25",
+    "capacity": 10,
+    "warm": false,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T26",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T27",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T28",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T29",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T30",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T31",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T32",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T33",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T34",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T35",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T36",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T37",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T38",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T39",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T40",
+    "capacity": 8,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T41",
+    "capacity": 12,
+    "warm": false,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T42",
+    "capacity": 12,
+    "warm": false,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T43",
+    "capacity": 12,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T44",
+    "capacity": 12,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T45",
+    "capacity": 12,
+    "warm": false,
+    "wheelchair_spaces": 2
+  },
+  {
+    "id": "T46",
+    "capacity": 12,
+    "warm": false,
+    "wheelchair_spaces": 1
+  },
+  {
+    "id": "T47",
+    "capacity": 12,
+    "warm": false,
+    "wheelchair_spaces": 0
+  },
+  {
+    "id": "T48",
+    "capacity": 12,
+    "warm": false,
+    "wheelchair_spaces": 0
+  }
+]
