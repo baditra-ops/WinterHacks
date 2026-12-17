@@ -1,0 +1,44 @@
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--spotlight-card-surface, #0d1833);
+  border: 1px solid var(--spotlight-card-border, rgba(246, 241, 231, 0.12));
+  box-shadow: var(--spotlight-card-shadow, 0 24px 48px -24px rgba(0, 0, 0, 0.6));
+  isolation: isolate;
+}
+
+.spotlight-card__light,
+.spotlight-card__grain,
+.spotlight-card__border,
+.spotlight-card__edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.spotlight-card__light {
+  z-index: 0;
+  opacity: 0;
+}
+
+.spotlight-card__grain {
+  z-index: 0;
+  opacity: 0;
+  mix-blend-mode: overlay;
+}
+
+.spotlight-card__border {
+  z-index: 2;
+  border: 1px solid var(--spotlight-card-border, rgba(246, 241, 231, 0.12));
+}
+
+.spotlight-card__edge {
+  z-index: 2;
+  padding: 1px;
+  opacity: 0;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
