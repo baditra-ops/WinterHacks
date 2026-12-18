@@ -33,18 +33,27 @@ export default function App() {
     setLoading('sample');
     if (!silent) setError('');
     try {
-      const res = await fetch(`${API_BASE_URL}/sample`);
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not load sample data.');
-      setGuests(data.guests);
-      setTables(data.tables);
+      const [guestsRes, tablesRes] = await Promise.all([
+        fetch('/sample/guests.csv'),
+        fetch('/sample/tables.json'),
+      ]);
+      if (!guestsRes.ok || !tablesRes.ok) {
+        throw new Error('Could not load sample data files.');
+      }
+      const [csvText, sampleTables] = await Promise.all([
+        guestsRes.text(),
+        tablesRes.json(),
+      ]);
+      const sampleGuests = parseGuestsCsv(csvText);
+      setGuests(sampleGuests);
+      setTables(sampleTables);
       setPlan(null);
       setLateResult(null);
-      setSelectedTableId(data.tables[0]?.id || null);
-      setStatusMsg(`Loaded ${data.guests.length} families and ${data.tables.length} tables.`);
+      setSelectedTableId(sampleTables[0]?.id || null);
+      setStatusMsg(`Loaded ${sampleGuests.length} families and ${sampleTables.length} tables.`);
     } catch (err) {
       if (!silent) {
-        setError(`Could not reach ${API_BASE_URL}/sample. Is solver/server.py running? (${err.message})`);
+        setError(`Failed to load sample data: ${err.message}`);
       }
     } finally {
       setLoading(null);
