@@ -113,6 +113,8 @@ def lambda_handler(event, context):
             return _response(413, {"error": str(exc)})
         except (ValueError, TypeError) as exc:
             return _response(400, {"error": str(exc)})
+        except Exception as exc:
+            return _response(500, {"error": f"Internal error: {exc}"})
 
     if path == "/late-rsvp":
         guests = data.get("guests")
@@ -147,5 +149,7 @@ def lambda_handler(event, context):
             return _response(413, {"error": str(exc)})
         except (ValueError, TypeError) as exc:
             return _response(400, {"error": str(exc)})
+        except Exception as exc:
+            return _response(500, {"error": f"Internal error: {exc}"})
 
     return _response(404, {"error": "Not found. Supported paths: /solve, /late-rsvp"})

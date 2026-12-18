@@ -96,7 +96,13 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ guests, tables }),
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error(text || `HTTP ${res.status}`);
+      }
       if (!res.ok) throw new Error(data.error || 'Solve request failed.');
       setPlan(data);
       setFlightBurstId(id => id + 1);
@@ -140,7 +146,13 @@ export default function App() {
           tables,
         }),
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error(text || `HTTP ${res.status}`);
+      }
       if (!res.ok) throw new Error(data.error || 'Late RSVP request failed.');
 
       setLateResult(data);
