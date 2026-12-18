@@ -187,6 +187,24 @@ def solve(guests, tables):
             "reason": _seat_reason(fam, best),
         }
 
+    # Guarantee no elderly family stays at a non-warm table if a warm table can legally take them
+    table_map = {t["id"]: t for t in tables}
+    warm_tables = [t for t in tables if t["warm"]]
+    for fam in ordered:
+        if not fam["elderly"]:
+            continue
+        fid = fam["family_id"]
+        cur_tid = assignments[fid]["table_id"]
+        if cur_tid is None or table_map[cur_tid]["warm"]:
+            continue
+        valid_warm = [t for t in warm_tables if _can_fit(fam, t["id"], state, conflicts)]
+        if valid_warm:
+            new_t = min(valid_warm, key=lambda t: _rank_table(fam, t, state))
+            _remove(fam, cur_tid, state)
+            _place(fam, new_t["id"], state)
+            assignments[fid]["table_id"] = new_t["id"]
+            assignments[fid]["reason"] = _seat_reason(fam, new_t)
+
     return {"assignments": assignments, "unseated": unseated}
 
 

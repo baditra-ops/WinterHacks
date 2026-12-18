@@ -204,6 +204,23 @@ class TestShaadiSolver(unittest.TestCase):
         self.assertTrue(res2["added"])
         self.assertNotEqual(res2["assignments"]["F1"]["table_id"], res2["assignments"]["F2"]["table_id"])
 
+    def test_no_elderly_at_non_warm_when_warm_available(self):
+        base = Path(__file__).parent
+        guests = load_guests(base / "guests.csv")
+        tables = load_tables(base / "tables.json")
+        result = solve(guests, tables)
+
+        table_map = {t["id"]: t for t in tables}
+        guest_map = {g["family_id"]: g for g in guests}
+
+        for fid, info in result["assignments"].items():
+            tid = info["table_id"]
+            if guest_map[fid]["elderly"] and tid is not None:
+                self.assertTrue(
+                    table_map[tid]["warm"],
+                    f"Elderly family {fid} placed at non-warm table {tid}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
