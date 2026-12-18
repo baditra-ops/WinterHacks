@@ -528,26 +528,42 @@ export default function App() {
             </button>
           </form>
 
-          {lateResult && (
-            <div
-              className={`banner ${lateResult.added ? 'banner-info' : 'banner-error'}`}
-              style={{ marginTop: 18 }}
-              role="status"
-            >
-              <strong>{lateResult.reason}</strong>
-              {lateResult.moved?.length > 0 ? (
-                <ul className="moved-list">
-                  {lateResult.moved.map(m => (
-                    <li key={m.family_id}>
-                      {m.family_name} ({m.family_id}): {m.from_table} → {m.to_table} — {m.reason}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                lateResult.added && <span>No seated families needed to move.</span>
-              )}
-            </div>
-          )}
+          {lateResult && (() => {
+            const moved = lateResult.moved || [];
+            const lateName =
+              lateResult.assignments?.[lateForm.family_id.trim()]?.family_name ||
+              lateForm.family_name.trim();
+            const lateTid = lateResult.assignments?.[lateForm.family_id.trim()]?.table_id;
+            let headline = lateResult.reason;
+            if (lateResult.added) {
+              if (moved.length === 0) {
+                headline = `${lateName} added at ${lateTid}. No seated families needed to move.`;
+              } else if (moved.length === 1) {
+                headline = `${lateName} added at ${lateTid}. 1 family moved from ${moved[0].from_table} to ${moved[0].to_table}.`;
+              } else {
+                const hops = moved.map(m => `${m.from_table} → ${m.to_table}`).join(', ');
+                headline = `${lateName} added at ${lateTid}. ${moved.length} families moved (${hops}).`;
+              }
+            }
+            return (
+              <div
+                className={`banner ${lateResult.added ? 'banner-info' : 'banner-error'}`}
+                style={{ marginTop: 18 }}
+                role="status"
+              >
+                <strong>{headline}</strong>
+                {moved.length > 0 && (
+                  <ul className="moved-list">
+                    {moved.map(m => (
+                      <li key={m.family_id}>
+                        {m.family_name} ({m.family_id}): {m.from_table} → {m.to_table} — {m.reason}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })()}
         </section>
       </main>
     </>

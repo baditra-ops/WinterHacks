@@ -56,6 +56,24 @@ export default function Hero({ seatedCount, totalFamilies, seatedFamilies }) {
             Every family stays together, elders receive warm tables near the hearth,
             wheelchair spaces are respected, and late RSVPs glide into place with minimal disruption.
           </p>
+
+          <div className="hero-steps" aria-label="How it works">
+            <div className="hero-step">
+              <div className="hero-step-num">Step 01</div>
+              <div className="hero-step-title">Load sample guests</div>
+              <div className="hero-step-desc">Start with 400 sample guests or upload your own CSV.</div>
+            </div>
+            <div className="hero-step">
+              <div className="hero-step-num">Step 02</div>
+              <div className="hero-step-title">Solve seating</div>
+              <div className="hero-step-desc">Places most restricted &amp; elderly families first.</div>
+            </div>
+            <div className="hero-step">
+              <div className="hero-step-num">Step 03</div>
+              <div className="hero-step-title">Late RSVP</div>
+              <div className="hero-step-desc">Fits late arrivals with at most 1–2 table moves.</div>
+            </div>
+          </div>
         </div>
 
         <div className="hero-aside">

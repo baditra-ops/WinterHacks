@@ -1,5 +1,31 @@
 import SpotlightCard from './SpotlightCard';
 
+function formatPlainReason(fam) {
+  const raw = fam.reason || '';
+  const match = raw.match(/^Seated at (warm table|table) ([^\s(]+)\s*(?:\((.+)\))?/i);
+  if (!match) return raw;
+
+  const isWarm = match[1].toLowerCase().includes('warm');
+  const tid = match[2];
+  const notes = (match[3] || '')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean)
+    .map(note => {
+      if (note === 'elderly preference met') return 'they have elderly guests who prefer a warm table';
+      if (note === 'no warm table left') return 'all warm tables were already full';
+      if (note.includes('wheelchair space')) return `it has ${note.replace('(s)', 's')}`;
+      if (note.startsWith('kept apart from ')) return `it keeps them separate from ${note.replace('kept apart from ', '')}`;
+      if (note.startsWith('fits ')) return `it had room for all ${fam.size} guests together`;
+      return note;
+    });
+
+  const place = isWarm ? `warm table ${tid}` : `table ${tid}`;
+  return notes.length > 0
+    ? `Seated at ${place} because ${notes.join(' and ')}.`
+    : `Seated at ${place} with room for all ${fam.size} guests.`;
+}
+
 export default function TableDetails({ table, occupancy, searchQuery }) {
   if (!table) {
     return (
@@ -68,7 +94,7 @@ export default function TableDetails({ table, occupancy, searchQuery }) {
                       </span>
                       <span>{fam.size} guests</span>
                     </div>
-                    <div className="seat-item-reason">{fam.reason}</div>
+                    <div className="seat-item-reason">{formatPlainReason(fam)}</div>
                   </div>
                 );
               })

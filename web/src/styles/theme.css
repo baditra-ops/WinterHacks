@@ -172,18 +172,55 @@ select {
 .hero-headline {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2.6rem, 5.4vw, 4.9rem);
-  line-height: 0.98;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.15rem, 5vw, 4.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   color: var(--ivory);
-  max-width: 12ch;
+  max-width: 14ch;
 }
 
 .hero-lead {
-  margin-top: 24px;
-  max-width: 38ch;
+  margin-top: 22px;
+  max-width: 42ch;
   font-size: clamp(0.95rem, 1.15vw, 1.06rem);
-  line-height: 1.7;
+  line-height: 1.75;
+  color: var(--ivory-muted);
+}
+
+.hero-steps {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 620px;
+}
+
+.hero-step {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(9, 19, 43, 0.62);
+  border: 1px solid var(--border-hairline);
+}
+
+.hero-step-num {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--marigold);
+}
+
+.hero-step-title {
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.hero-step-desc {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.45;
   color: var(--ivory-muted);
 }
 
@@ -848,12 +885,83 @@ select {
 }
 
 @media (max-width: 560px) {
+  .hero {
+    padding: 20px 16px 24px;
+  }
+
+  .hero-chrome {
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .hairline-btn {
+    padding: 8px 12px;
+    font-size: 10.5px;
+  }
+
+  .counter-badge {
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+  }
+
+  .hero-main {
+    padding: 28px 0 20px;
+  }
+
+  .hero-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .planner {
+    padding: 32px 14px 64px;
+  }
+
+  .controls-bar {
+    padding: 14px;
+  }
+
+  .search-wrap {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
   .summary-strip {
     grid-template-columns: 1fr;
   }
 
+  .floor-plan-wrap {
+    padding: 14px;
+  }
+
   .floor-grid {
-    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+  }
+
+  .table-svg {
+    width: 82px;
+    height: 82px;
+  }
+
+  .late-section {
+    padding: 18px 14px;
+  }
+
+  .late-form {
+    grid-template-columns: 1fr;
   }
 }
 
