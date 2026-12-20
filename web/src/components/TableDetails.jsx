@@ -56,8 +56,8 @@ export default function TableDetails({ table, occupancy, searchQuery }) {
         theme="dark"
         spotlightColor="#e5a93c"
         spotlightSize={340}
-        intensity={0.42}
-        style={{ '--spotlight-card-surface': '#0b1633' }}
+        intensity={0.35}
+        style={{ '--spotlight-card-surface': '#10172b' }}
       >
         <div className="details-inner">
           <div className="details-header">
@@ -73,7 +73,7 @@ export default function TableDetails({ table, occupancy, searchQuery }) {
               </div>
             </div>
             <span className={`badge ${table.warm ? 'badge-warm' : 'badge-cool'}`}>
-              {table.warm ? 'Warm Table' : 'Standard'}
+              {table.warm ? 'Warm table' : 'Standard'}
             </span>
           </div>
 

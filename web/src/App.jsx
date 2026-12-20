@@ -317,7 +317,7 @@ export default function App() {
             <input
               type="search"
               className="input"
-              placeholder="Search family name or ID (e.g. Sharma, F012)..."
+              placeholder="Search family or ID"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               aria-label="Search family"
@@ -352,15 +352,15 @@ export default function App() {
 
         <section className="summary-strip" aria-label="Real seating summary">
           <div className="stat-cell">
-            <div className="stat-label">Seated Guests</div>
-            <div className="stat-value">
+            <div className="stat-label">Seated guests</div>
+            <div className="stat-value stat-value-accent">
               <CountUp to={summary.seatedGuests} duration={0.9} />
             </div>
             <div className="stat-sub">of {summary.totalGuests} total guests</div>
           </div>
 
           <div className="stat-cell">
-            <div className="stat-label">Families Seated</div>
+            <div className="stat-label">Families seated</div>
             <div className="stat-value">
               <CountUp to={summary.seatedFamilies} duration={0.9} />
             </div>
@@ -368,7 +368,7 @@ export default function App() {
           </div>
 
           <div className="stat-cell">
-            <div className="stat-label">Warm Tables Used</div>
+            <div className="stat-label">Warm tables used</div>
             <div className="stat-value">
               <CountUp to={summary.warmTablesUsed} duration={0.9} />
             </div>
@@ -378,7 +378,7 @@ export default function App() {
           </div>
 
           <div className="stat-cell">
-            <div className="stat-label">Unseated Families</div>
+            <div className="stat-label">Unseated families</div>
             <div className="stat-value">
               <CountUp to={summary.unseatedCount} duration={0.9} />
             </div>
