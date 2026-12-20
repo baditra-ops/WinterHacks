@@ -485,15 +485,23 @@ select {
 }
 
 .banner-error {
-  background: var(--danger-soft);
-  border-color: var(--danger-border);
-  color: #ffd7d2;
+  background: var(--bg-raised);
+  border-color: var(--hairline-strong);
+  border-left: 3px solid var(--danger);
+  color: var(--text-primary);
 }
 
 .banner-info {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background: var(--bg-raised);
+  border-color: var(--hairline-strong);
+  border-left: 3px solid var(--accent);
   color: var(--text-primary);
+}
+
+.banner-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* Summary Strip */

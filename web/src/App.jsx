@@ -106,7 +106,7 @@ export default function App() {
       if (!res.ok) throw new Error(data.error || 'Solve request failed.');
       setPlan(data);
       setFlightBurstId(id => id + 1);
-      setStatusMsg('Seating plan solved.');
+      setStatusMsg('Seating plan solved');
     } catch (err) {
       setError(`Solve failed: ${err.message}`);
     } finally {
@@ -333,7 +333,10 @@ export default function App() {
 
         {!error && statusMsg && (
           <div className="banner banner-info" role="status">
-            {statusMsg}
+            <div className="banner-row">
+              <span className="dot dot-warm" aria-hidden="true" />
+              <span>{statusMsg}</span>
+            </div>
           </div>
         )}
 
@@ -548,10 +551,17 @@ export default function App() {
             return (
               <div
                 className={`banner ${lateResult.added ? 'banner-info' : 'banner-error'}`}
-                style={{ marginTop: 18 }}
+                style={{ marginTop: 16 }}
                 role="status"
               >
-                <strong>{headline}</strong>
+                <div className="banner-row">
+                  <span
+                    className={`dot ${lateResult.added ? 'dot-warm' : ''}`}
+                    style={lateResult.added ? undefined : { background: 'var(--danger)' }}
+                    aria-hidden="true"
+                  />
+                  <strong>{headline}</strong>
+                </div>
                 {moved.length > 0 && (
                   <ul className="moved-list">
                     {moved.map(m => (
