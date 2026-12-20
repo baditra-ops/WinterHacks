@@ -498,6 +498,32 @@ select {
   color: var(--text-primary);
 }
 
+.status-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 0 4px;
+}
+
+.late-result-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--bg-deep);
+  border: 1px solid var(--hairline);
+  font-size: 14px;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.late-result-box.is-error {
+  border-left: 3px solid var(--danger);
+}
+
 .banner-row {
   display: flex;
   align-items: center;

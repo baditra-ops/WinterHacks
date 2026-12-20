@@ -311,6 +311,13 @@ export default function App() {
                 {loading === 'solve' ? 'Solving...' : 'Solve Seating'}
               </button>
             </ClickSpark>
+
+            {!error && statusMsg && (
+              <span className="status-inline" role="status">
+                <span className="dot dot-warm" aria-hidden="true" />
+                <span>{statusMsg}</span>
+              </span>
+            )}
           </div>
 
           <div className="search-wrap">
@@ -328,15 +335,6 @@ export default function App() {
         {error && (
           <div className="banner banner-error" role="alert">
             <strong>Notice:</strong> {error}
-          </div>
-        )}
-
-        {!error && statusMsg && (
-          <div className="banner banner-info" role="status">
-            <div className="banner-row">
-              <span className="dot dot-warm" aria-hidden="true" />
-              <span>{statusMsg}</span>
-            </div>
           </div>
         )}
 
@@ -550,14 +548,13 @@ export default function App() {
             }
             return (
               <div
-                className={`banner ${lateResult.added ? 'banner-info' : 'banner-error'}`}
-                style={{ marginTop: 16 }}
+                className={`late-result-box${lateResult.added ? '' : ' is-error'}`}
                 role="status"
               >
                 <div className="banner-row">
                   <span
-                    className={`dot ${lateResult.added ? 'dot-warm' : ''}`}
-                    style={lateResult.added ? undefined : { background: 'var(--danger)' }}
+                    className="dot"
+                    style={{ background: lateResult.added ? 'var(--accent)' : 'var(--danger)' }}
                     aria-hidden="true"
                   />
                   <strong>{headline}</strong>
